@@ -1,7 +1,7 @@
 """Builds the SVG panels for the profile README. Standard library only.
 
-  python scripts/generate.py static   header, skills, projects, experience, buttons
-  python scripts/generate.py stats    statistics and snake (needs GITHUB_TOKEN)
+  python scripts/generate.py static   header, about, skills, projects, experience, buttons
+  python scripts/generate.py stats    statistics, skyline and snake (needs GITHUB_TOKEN)
 """
 import json, os, random, sys, urllib.request
 from html import escape as e
@@ -140,7 +140,7 @@ def buttons():
 QUERY = """query($l:String!){user(login:$l){
  contributionsCollection{totalCommitContributions totalPullRequestContributions
   contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
- repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{languages(first:20){edges{size node{name}}}}}}}"""
+ repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{name languages(first:20){edges{size node{name}}}}}}}"""
 
 
 def fetch():
@@ -157,6 +157,8 @@ def stats(u):
     days = [d for wk in cc["contributionCalendar"]["weeks"] for d in wk["contributionDays"]]
     lang = {}
     for r in u["repositories"]["nodes"]:
+        if r["name"] == LOGIN:  # this profile repo is not a project
+            continue
         for x in r["languages"]["edges"]:
             lang[x["node"]["name"]] = lang.get(x["node"]["name"], 0) + x["size"]
     total = sum(lang.values()) or 1
@@ -211,11 +213,94 @@ def snake(u):
     svg("snake.svg", w, h, "\n".join(b), f".eat{{animation:eat {T}s linear infinite}}@keyframes eat{{0%{{opacity:1}}.6%,10%{{opacity:0}}18%,100%{{opacity:1}}}}", "Contribution calendar for the last year with a snake eating the squares")
 
 
+CODE = [
+    ("const milan = {", ""),
+    ("  role:", '"Junior Software Engineer at Bitcube",'),
+    ("  studies:", '"Software Engineering, University of Novi Sad",'),
+    ("  frontEnd:", '["React", "Next.js", "TypeScript"],'),
+    ("  backEnd:", '[".NET Web API", "SQL"],'),
+    ("  caresAbout:", '["accessibility", "clean code", "code review"],'),
+    ("  building:", '"Hiking Trails, with Flask and React",'),
+    ("};", ""),
+]
+
+
+def about():
+    w, h = 880, 298
+    b = [frame(w, h), f'<path d="M2.5 44h{w-5}" stroke="{LINE}" stroke-width="1.5"/>']
+    b += [f'<circle cx="{28+i*22}" cy="24" r="6" fill="{c}"/>' for i, c in enumerate((PINK, YELLOW, CYAN))]
+    b.append(t(w / 2, 29, "milan.ts", 14, DIM, 600, "m", 'text-anchor="middle"'))
+    for i, (key, val) in enumerate(CODE):
+        y = 76 + i * 28
+        b.append(t(44, y, str(i + 1), 15, "#8577b3", 400, "m", 'text-anchor="end"'))
+        if key.startswith("const"):
+            spans = [("const ", PINK), ("milan ", CYAN), ("= {", TEXT)]
+        else:
+            spans = [(key + (" " if val else ""), VIOLET if val else TEXT)]
+            for k, part in enumerate(val.split('"')):
+                spans.append((f'"{part}"', YELLOW) if k % 2 else (part, TEXT))
+        inner = "".join(f'<tspan style="fill:{c}">{e(s)}</tspan>' for s, c in spans if s)
+        b.append(f'<text x="66" y="{y}" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:{i*.35:.2f}s">{inner}</text>')
+    b.append(f'<rect class="cur" x="92" y="{76+7*28-15}" width="10" height="19" fill="{CYAN}"/>')
+    svg("about.svg", w, h, "\n".join(b), ".ln{animation:ln .5s both}@keyframes ln{from{opacity:0;transform:translateX(-14px)}}.cur{animation:cu 1.1s steps(1) infinite}@keyframes cu{50%{opacity:0}}",
+        "About Milan, written as a TypeScript object")
+
+
+def skyline(u):
+    weeks = u["contributionsCollection"]["contributionCalendar"]["weeks"][-53:]
+    days = [d for wk in weeks for d in wk["contributionDays"]]
+    sums = [sum(d["contributionCount"] for d in wk["contributionDays"]) for wk in weeks]
+    peak = max(sums) or 1
+    streak = best = 0
+    for d in days:
+        streak = streak + 1 if d["contributionCount"] else 0
+        best = max(best, streak)
+    per_day = [sum(d["contributionCount"] for d in days if d["weekday"] == k) for k in range(7)]
+    busiest = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")[per_day.index(max(per_day))]
+    w, h, base, top = 880, 330, 262, 150
+    rnd = random.Random(7)
+    b = [frame(w, h), f'<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PINK}" stop-opacity="0"/><stop offset="1" stop-color="{PINK}" stop-opacity=".28"/></linearGradient>',
+         f'<rect x="2.5" y="130" width="{w-5}" height="{base-130}" fill="url(#haze)"/>',
+         t(28, 40, "MY YEAR AS A CITY", 14, CYAN, 700, "m", 'letter-spacing="3"'), t(28, 62, "One building per week. Taller means more contributions.", 14, DIM)]
+    for i, (value, label, c) in enumerate(((str(peak), "best week", CYAN), (f"{best} days", "longest streak", YELLOW), (busiest, "busiest day", PINK))):
+        x = 852 - (2 - i) * 142
+        b.append(t(x, 44, value, 21, c, 800, "m", 'text-anchor="end"') + t(x, 63, label, 13, DIM, 600, "", 'text-anchor="end"'))
+    step = 824 / len(weeks)
+    for i, n in enumerate(sums):
+        x, bw = 28 + i * step, step - 3
+        if not n:
+            b.append(f'<rect x="{x:.1f}" y="{base-3}" width="{bw:.1f}" height="3" fill="{LINE}"/>')
+            continue
+        bh = max(6, top * n / peak)
+        c = (CYAN, PINK, VIOLET)[i % 3]
+        g = [f'<rect x="{x:.1f}" y="{base-bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" fill="{PANEL}" stroke="{c}" stroke-width="1.5"/>']
+        for r in range(int((bh - 8) // 9)):
+            for k in range(2):
+                if rnd.random() < .6:
+                    blink = f' class="win" style="animation-delay:-{rnd.random()*6:.1f}s"' if rnd.random() < .3 else ""
+                    g.append(f'<rect{blink} x="{x+2.6+k*4.7:.1f}" y="{base-bh+6+r*9:.1f}" width="3" height="4.5" fill="{YELLOW}"/>')
+        b.append(f'<g class="up" style="animation-delay:{i*.03:.2f}s">{"".join(g)}</g>')
+    b.append(f'<rect x="2.5" y="{base}" width="{w-5}" height="2" fill="{CYAN}"/>')
+    for i in range(-14, 15):
+        x1, x2 = 440 + i * 31, 440 + i * 60
+        if 4 < x2 < w - 4:
+            b.append(f'<line x1="{x1}" y1="{base+2}" x2="{x2}" y2="{h-32}" stroke="{PINK}" stroke-opacity=".4"/>')
+    seen = None
+    for i, wk in enumerate(weeks):
+        m = wk["contributionDays"][0]["date"][5:7]
+        if m != seen and i < len(weeks) - 2 and (seen is not None or i == 0):
+            if i == 0 or i > 2:
+                b.append(t(round(28 + i * step, 1), h - 14, "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(m) - 1], 13, DIM, 600))
+        seen = m
+    svg("skyline.svg", w, h, "\n".join(b), f".up{{transform-origin:0 {base}px;animation:up .9s both cubic-bezier(.2,.9,.3,1.1)}}@keyframes up{{from{{transform:scaleY(0)}}}}.win{{animation:wi 6s steps(1) infinite}}@keyframes wi{{50%{{opacity:.15}}}}",
+        f"Contributions per week over the last year drawn as a city. Best week {peak}, longest streak {best} days, busiest day {busiest}")
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "static":
-        header(); skills(); projects(); experience(); buttons()
+        header(); about(); skills(); projects(); experience(); buttons()
     elif mode == "stats":
-        user = fetch(); stats(user); snake(user)
+        user = fetch(); stats(user); skyline(user); snake(user)
     else:
         raise SystemExit(__doc__)

@@ -6,6 +6,8 @@
 
 I build SaaS applications end to end: React, Next.js and TypeScript on the front end, .NET Web API and SQL on the back end. I work as a junior software engineer at Bitcube and study software engineering at the University of Novi Sad.
 
+<img src="assets/about.svg" width="100%" alt="About me as a TypeScript object. Role: Junior Software Engineer at Bitcube. Studies: Software Engineering, University of Novi Sad. Cares about accessibility, clean code and code review. Building: Hiking Trails, with Flask and React.">
+
 ## Skills
 
 <img src="assets/skills.svg" width="100%" alt="Front end: React, Next.js, TypeScript, JavaScript, Tailwind, HTML, CSS, Webflow. Back end: C#, .NET, ASP.NET Core, Node.js, Express, Python, Flask, REST APIs. Data and tools: SQL Server, PostgreSQL, MySQL, Docker, Git, GitHub, Scrum, AI agents.">
@@ -26,4 +28,5 @@ I build SaaS applications end to end: React, Next.js and TypeScript on the front
 ## GitHub activity
 
 <img src="assets/stats.svg" width="100%" alt="GitHub statistics for the last 12 months and languages in my public repositories">
+<img src="assets/skyline.svg" width="100%" alt="Contributions per week over the last year, drawn as a neon city">
 <img src="assets/snake.svg" width="100%" alt="Contribution calendar with a snake eating the squares">

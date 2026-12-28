@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 298" width="880" height="298" role="img" aria-label="About Milan, written as a TypeScript object">
+<defs>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22f5ff"/><stop offset=".5" stop-color="#a98bff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient>
+<filter id="glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>text{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;fill:#f1ecff}.m{font-family:'Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace}.ln{animation:ln .5s both}@keyframes ln{from{opacity:0;transform:translateX(-14px)}}.cur{animation:cu 1.1s steps(1) infinite}@keyframes cu{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}</style>
+<rect x="1.5" y="1.5" width="877" height="295" rx="14" fill="#0a0614" stroke="url(#edge)" stroke-width="2"/>
+<path d="M2.5 44h875" stroke="#33235c" stroke-width="1.5"/>
+<circle cx="28" cy="24" r="6" fill="#ff4fd8"/>
+<circle cx="50" cy="24" r="6" fill="#f9f871"/>
+<circle cx="72" cy="24" r="6" fill="#22f5ff"/>
+<text x="440.0" y="29" font-size="14" font-weight="600" class="m" style="fill:#b9aedb" text-anchor="middle">milan.ts</text>
+<text x="44" y="76" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">1</text>
+<text x="66" y="76" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:0.00s"><tspan style="fill:#ff4fd8">const </tspan><tspan style="fill:#22f5ff">milan </tspan><tspan style="fill:#f1ecff">= {</tspan></text>
+<text x="44" y="104" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">2</text>
+<text x="66" y="104" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:0.35s"><tspan style="fill:#a98bff">  role: </tspan><tspan style="fill:#f9f871">&quot;Junior Software Engineer at Bitcube&quot;</tspan><tspan style="fill:#f1ecff">,</tspan></text>
+<text x="44" y="132" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">3</text>
+<text x="66" y="132" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:0.70s"><tspan style="fill:#a98bff">  studies: </tspan><tspan style="fill:#f9f871">&quot;Software Engineering, University of Novi Sad&quot;</tspan><tspan style="fill:#f1ecff">,</tspan></text>
+<text x="44" y="160" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">4</text>
+<text x="66" y="160" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:1.05s"><tspan style="fill:#a98bff">  frontEnd: </tspan><tspan style="fill:#f1ecff">[</tspan><tspan style="fill:#f9f871">&quot;React&quot;</tspan><tspan style="fill:#f1ecff">, </tspan><tspan style="fill:#f9f871">&quot;Next.js&quot;</tspan><tspan style="fill:#f1ecff">, </tspan><tspan style="fill:#f9f871">&quot;TypeScript&quot;</tspan><tspan style="fill:#f1ecff">],</tspan></text>
+<text x="44" y="188" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">5</text>
+<text x="66" y="188" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:1.40s"><tspan style="fill:#a98bff">  backEnd: </tspan><tspan style="fill:#f1ecff">[</tspan><tspan style="fill:#f9f871">&quot;.NET Web API&quot;</tspan><tspan style="fill:#f1ecff">, </tspan><tspan style="fill:#f9f871">&quot;SQL&quot;</tspan><tspan style="fill:#f1ecff">],</tspan></text>
+<text x="44" y="216" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">6</text>
+<text x="66" y="216" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:1.75s"><tspan style="fill:#a98bff">  caresAbout: </tspan><tspan style="fill:#f1ecff">[</tspan><tspan style="fill:#f9f871">&quot;accessibility&quot;</tspan><tspan style="fill:#f1ecff">, </tspan><tspan style="fill:#f9f871">&quot;clean code&quot;</tspan><tspan style="fill:#f1ecff">, </tspan><tspan style="fill:#f9f871">&quot;code review&quot;</tspan><tspan style="fill:#f1ecff">],</tspan></text>
+<text x="44" y="244" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">7</text>
+<text x="66" y="244" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:2.10s"><tspan style="fill:#a98bff">  building: </tspan><tspan style="fill:#f9f871">&quot;Hiking Trails, with Flask and React&quot;</tspan><tspan style="fill:#f1ecff">,</tspan></text>
+<text x="44" y="272" font-size="15" font-weight="400" class="m" style="fill:#8577b3" text-anchor="end">8</text>
+<text x="66" y="272" font-size="17" class="m ln" xml:space="preserve" style="animation-delay:2.45s"><tspan style="fill:#f1ecff">};</tspan></text>
+<rect class="cur" x="92" y="257" width="10" height="19" fill="#22f5ff"/>
+</svg>
